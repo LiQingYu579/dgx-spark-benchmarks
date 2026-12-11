@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGX Spark 单机与双机实测</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, "Microsoft YaHei", sans-serif; background: #f6f4ee; color: #172720; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 72rem; padding: clamp(2rem, 8vw, 7rem) clamp(1.1rem, 5vw, 4rem); margin: 0 auto; }
+  h1 { font-size: clamp(2.1rem, 5.7vw, 4.6rem); letter-spacing: -.05em; line-height: 1.15; margin: 0 0 2rem; }
+  .articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  article { display: flex; flex-direction: column; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.25rem); }
+  .single { background: #102321; color: #f4fff8; }
+  .dual { background: #fffdf7; border: 1px solid #d7c9af; }
+  .label { font-size: .91rem; letter-spacing: .07em; margin: 0 0 .8rem; font-weight: 660; }
+  .single .label { color: #a8e6d1; }
+  .dual .label { color: #864d2b; }
+  h2 { margin: 0; font-size: clamp(1.35rem, 2.65vw, 2.05rem); line-height: 1.35; text-wrap: balance; }
+  article p:not(.label) { line-height: 1.8; margin: .85rem 0 1.5rem; }
+  .links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: auto; }
+  a { color: inherit; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: .14em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .primary { background: #153e37; color: white; padding: .6rem .85rem; border-radius: .55rem; text-decoration: none; font-weight: 670; }
+  .single .primary { background: #a8e6d1; color: #142622; }
+  footer { margin-top: 1.65rem; font-size: .92rem; }
+  @media (max-width: 43rem) { .articles { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>DGX Spark 单机与双机实测</h1>
+  <div class="articles">
+    <article class="single">
+      <p class="label">单机实测</p>
+      <h2>128 GB 跑起 366 GB 的 DeepSeek</h2>
+      <p>从 SSD 按需读取权重，看看短问答、长文、生图和视频各要等多久。</p>
+      <div class="links">
+        <a class="primary" href="single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F%EF%BC%88%E4%BA%92%E5%8A%A8%E7%BD%91%E9%A1%B5%E7%89%88%EF%BC%89.html" aria-label="单机实测互动版">打开互动版</a>
+        <a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F.md" aria-label="单机实测 Markdown">读 Markdown</a>
+      </div>
+    </article>
+    <article class="dual">
+      <p class="label">双机实测</p>
+      <h2>两台跑起了 320B 模型，谁还在排队？</h2>
+      <p>同样 720 条长短混合请求，两台合跑一份模型和各跑一份，差多少？</p>
+      <div class="links">
+        <a class="primary" href="dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F%EF%BC%88%E4%BA%92%E5%8A%A8%E7%BD%91%E9%A1%B5%E7%89%88%EF%BC%89.html" aria-label="双机实测互动版">打开互动版</a>
+        <a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F.md" aria-label="双机实测 Markdown">读 Markdown</a>
+      </div>
+    </article>
+  </div>
+  <footer><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks">GitHub 仓库</a></footer>
+</main>
+</html>
