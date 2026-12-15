@@ -1,16 +1,34 @@
 # DGX Spark 单机与双机实测
 
-一台能跑多大的模型？第二台是该合跑一个模型，还是各接各的请求？两篇文章分别测了单机日常使用和双机部署时真正要等多久。
+## [Qwen4 专题](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/)
 
-[打开网页版首页](https://liqingyu579.github.io/dgx-spark-benchmarks/)
+两篇实测用的是同一款 Qwen4-35B-A3B。单机篇看一次回答能快多少，双机篇看几位工程师一起使用时，第二台机器能省下多少等待。
 
-## 单机｜128 GB 跑起 366 GB 的 DeepSeek
+**[在线阅读](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/)**　·　**[下载两篇完整图文包](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/dgx-spark-qwen4.zip)**
+
+### 01　[单台 DGX Spark 跑 Qwen4，从 48 到 200 token/s，我们到底改了什么？](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/single/)
+
+同一道 50K 追问，生成 512 个 token 的用时从 **11.06 秒降到 2.99 秒**。对比三套推理配置，再看并发请求和百万 token 长文里的表现。
+
+[图文 Markdown](qwen4/single/README.md) · [可编辑表格版](qwen4/single/editable.md) · [HTML 源文件](qwen4/single/index.html) · [原图](qwen4/single/images/)
+
+### 02　[两台 DGX Spark 跑 Qwen4，怎么部署才适合多人共用？](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/dual/)
+
+同一批 50K 长文，单机同时读两份，双副本同时读四份，单条答完的中位数只差 **0.13 秒**。文中对比 TP2、PP2 和双副本，也模拟了 2、4、8 人共用时的代码查询。
+
+[图文 Markdown](qwen4/dual/README.md) · [可编辑表格版](qwen4/dual/editable.md) · [HTML 源文件](qwen4/dual/index.html) · [原图](qwen4/dual/images/) · [测速明细与运行截图](qwen4/dual/measurements.md)
+
+---
+
+## 综合实测
+
+### 单机｜128 GB 跑起 366 GB 的 DeepSeek
 
 借 SSD 按需读取权重，DeepSeek V4.1 Flash 在半小时单路短题测试里，首字中位约 **5.6 秒**，答完约 **9.8 秒**。文中还测了 Qwen 的短问答、长文提取，以及本地生图、改图和带声视频。
 
 [打开单机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/single/) · [读单机实测](single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F.md)
 
-## 双机｜两台跑起了 320B 模型，谁还在排队？
+### 双机｜两台跑起了 320B 模型，谁还在排队？
 
 同一个 Qwen 模型，各发 720 条长短混合请求。两台合跑一份模型，**73 条达标**。两台各跑一份，**598 条达标**。文章也记录了单人生成长回答、320B GLM 检索和 235B 代码修复的结果。
 
