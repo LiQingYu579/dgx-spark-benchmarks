@@ -28,9 +28,9 @@
 
 [打开单机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/single/) · [读单机实测](single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F.md)
 
-### 双机｜两台跑起了 320B 模型，谁还在排队？
+### 双机｜两台 DGX Spark，合跑还是分开跑？
 
-同一个 Qwen 模型，各发 720 条长短混合请求。两台合跑一份模型，**73 条达标**。两台各跑一份，**598 条达标**。文章也记录了单人生成长回答、320B GLM 检索和 235B 代码修复的结果。
+两台 Spark 跑 Qwen3-30B-A3B，短题首字等待中位数从 **20.15 秒降到 0.42 秒**。同一批 720 条长短混合请求，两台合跑一份模型，**73 条达标**。两台各跑一份，**598 条达标**。文章也记录了单人生成长回答、320B GLM 检索和 235B 代码修复的结果。
 
 [打开双机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/dual/) · [读双机实测](dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F.md)
 
