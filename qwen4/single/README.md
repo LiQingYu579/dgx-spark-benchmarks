@@ -6,7 +6,9 @@
 
 换了推理引擎、权重和投机解码方案，这道题的出字速度从 **47.85 token/s** 涨到 **204.76 token/s**。哪一步省下的时间最多？换成写摘要，或者读一份百万 token 的长文，还能有这么快吗？
 
-![桌面上的 NVIDIA DGX Spark、电源适配器和快速入门指南](images/spark-unboxed.jpg)
+<p align="center">
+  <a href="images/spark-unboxed.jpg"><img src="images/spark-unboxed.jpg" alt="桌面上的 NVIDIA DGX Spark、电源适配器和快速入门指南" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 **实测环境**　桌面上的 NVIDIA DGX Spark，搭载 GB10，配备 128 GB 统一内存和 4 TB SSD。
 
@@ -14,13 +16,17 @@
 
 开头的包裹清单是五道 50K 测速题里的第 3 题。三套服务分别单路处理同一道追问。从发出请求开始计时，收到第一段文字记首字时间，收齐 512 个 token 记总耗时。预读另计。这道题测的是速度，清单是否完整还要另行核对。
 
-![同一道 50K 追问，三套配置从提交到答完 512 个 token 分别要等多久](images/00-response.png)
+<p align="center">
+  <a href="images/00-response.png"><img src="images/00-response.png" alt="同一道 50K 追问，三套配置从提交到答完 512 个 token 分别要等多久" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 vLLM 复用的输入最多，首字也最早。SGLang 最晚出首字，却比 vLLM 早了近 6 秒输出满 512 个 token。三套服务的差距主要出在后面 511 个 token 的生成时间上。
 
 这两段时间能分开调吗？先回到最早的一轮测试。vLLM 加载好官方 FP8 权重后，我们给它三份材料，每份 50,000 个 token，固定输出 512 个。每份测两次，一次从头读，一次先预读约 95% 再提问。
 
-![图 01　首字快了 13 秒，出字速度没变](images/01-prefix.png)
+<p align="center">
+  <a href="images/01-prefix.png"><img src="images/01-prefix.png" alt="图 01　首字快了 13 秒，出字速度没变" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 预读了约 95%，怎么只用上了 92.93%？vLLM 按块复用缓存，这一轮实际复用了 46,464 个 token。开头那道题则用上了 48,576 个，约占 97.15%，留给模型当场处理的内容更少。
 
@@ -42,7 +48,9 @@ DFlash2 会先起草一小段答案，交给主模型校验。翻看日志，慢
 
 一个找记录，一个写摘要，连回答长度都差了好几倍。要看草稿长度的影响，还是拿最初的三道测速题来试。每次从头读，写满 512 个 token，把每轮最多能起草的长度分别设为 3、5 和 7 个 token。
 
-![图 02　草稿上限从 5 加到 7，答完只快了 0.14 秒](images/02-draft.png)
+<p align="center">
+  <a href="images/02-draft.png"><img src="images/02-draft.png" alt="图 02　草稿上限从 5 加到 7，答完只快了 0.14 秒" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 上限调到 7，三题的出字速度中位数第一次过了 **200 token/s**。不过，从 5 调到 7，答完只快了 **0.14 秒**。这次总共等了八秒多，六秒多都花在首字之前。
 
@@ -54,13 +62,17 @@ vLLM 和 SGLang 收到完全相同的 50,000 个输入 token，每条固定输�
 
 下图分别统计首次提问和追问。首字和总耗时取全部五次请求的中位数，出字速度只统计输出满 512 个 token 的请求，也取中位数。
 
-![图 03　同一批 50K 性能题，首次读入和追问差多少？](images/03-engines.png)
+<p align="center">
+  <a href="images/03-engines.png"><img src="images/03-engines.png" alt="图 03　同一批 50K 性能题，首次读入和追问差多少？" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 **保留官方 FP8，提速依然明显。** 首次提问，从 vLLM + MTP 换到 SGLang + DFlash2，出字速度达到原来的 **2.29 倍**，答完时间的中位数缩短了 **9.39 秒**。追问时，两者的首字中位数只差 0.33 秒，答完却差了 6.31 秒。
 
 NInfer 用上了另一套引擎、专家权重和输入模板。首次提问时，它的出字速度中位数是 **177.17 token/s**，还没到 200。追问时过了 200，但有一道题提前答完了。把五次输出摊开看，差别更清楚。
 
-![图 04　五次追问，首字都在半秒左右](images/04-trials.png)
+<p align="center">
+  <a href="images/04-trials.png"><img src="images/04-trials.png" alt="图 04　五次追问，首字都在半秒左右" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 第 2 题写到 366 个 token 就自然结束了。它和第 1 题同样在 0.503 秒出首字，出字速度却只有 132.05 token/s。即使把它也算进去，五次追问的出字速度中位数仍有 **200.57 token/s**。
 
@@ -104,7 +116,9 @@ CSDN 的 AT4000 也用了 Ryzen AI Max+ 395 和 128 GB 内存。[预售文里的
 
 这里看的是**整批吞吐**。从同时发出请求到最后一条答完，用所有回答实际生成的 token 总数除以这段时间。它包括读材料的时间，前面单路的 177.17 token/s 则从首字出来后才开始算。
 
-![图 05　从两路加到四路，每条请求要多等多久？](images/05-concurrency.png)
+<p align="center">
+  <a href="images/05-concurrency.png"><img src="images/05-concurrency.png" alt="图 05　从两路加到四路，每条请求要多等多久？" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 同时提交的材料翻倍，两套方案的整批吞吐只增加了约 **7%～8%**。落到每个人身上，等到答完的中位时间却涨了八成左右。NInfer 多等了约 **13 秒**，SGLang 多等了约 **24 秒**。
 
@@ -112,7 +126,9 @@ CSDN 的 AT4000 也用了 Ryzen AI Max+ 395 和 128 GB 内存。[预售文里的
 
 这次用 vLLM 和 NInfer 各跑半小时。每分钟分四次提交，三条短输入、一条约 50K 的长输入，循环使用五份合成材料，允许复用缓存。
 
-![图 06　半小时都答完了 120 条，有几条写满 512 token？](images/06-load.png)
+<p align="center">
+  <a href="images/06-load.png"><img src="images/06-load.png" alt="图 06　半小时都答完了 120 条，有几条写满 512 token？" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 两轮都收齐了 **120 条回答**，半小时结束时也没有积压。NInfer 的 90 条短请求里有 58 条提前结束。两套服务接下了同样多的请求，实际生成的 token 数却不同。
 
@@ -126,7 +142,9 @@ CSDN 的 AT4000 也用了 Ryzen AI Max+ 395 和 128 GB 内存。[预售文里的
 
 下面列出各档的**首字时间（秒）和出字速度（token/s）**，两项分别取中位数，同时标出符合条件的请求数。最后一列沿用 AT4000 预售表的单路数据，原表没有区分首次提问和追问。
 
-![图 07　材料从 50K 加到 1M，还能写到 200 token/s 吗？](images/07-context.png)
+<p align="center">
+  <a href="images/07-context.png"><img src="images/07-context.png" alt="图 07　材料从 50K 加到 1M，还能写到 200 token/s 吗？" width="520" style="max-width:100%;height:auto;"></a>
+</p>
 
 **这轮 50K 补测中，NInfer 五次追问都输出了 512 个 token，出字速度中位数为 203.09 token/s。** 到了 200K，同样五次都输出满 512 个 token，出字速度中位数降至 **149.43 token/s**。
 
@@ -140,7 +158,9 @@ CSDN 的 AT4000 也用了 Ryzen AI Max+ 395 和 128 GB 内存。[预售文里的
 
 这组检索题的输出上限为 128 个 token。每份材料在约 5%、50%、95% 的位置各放一条记录，三个标签和校验码全部对应才算答对。下图列出**答对题数和首字中位数**。每组统计全部三条返回结果，包括答错和缓存命中偏低的请求。vLLM + MTP 的 30 条同题记录来自前一轮，单独统计。
 
-![图 08　同样三份材料，哪套配置找齐了记录？](images/08-retrieval.png)
+<p align="center">
+  <a href="images/08-retrieval.png"><img src="images/08-retrieval.png" alt="图 08　同样三份材料，哪套配置找齐了记录？" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 **在 500K 这一档，NInfer 首次和追问都答对了 3 题，SGLang 和 vLLM 两轮都没答对一道。** 三套方案拿到的材料相同，输入形式却有区别。NInfer 套了聊天模板，另外两套直接接收分词后的输入。要弄清模型为什么续写包裹记录，还值得把模板统一后再试一次。
 
@@ -148,7 +168,9 @@ CSDN 的 AT4000 也用了 Ryzen AI Max+ 395 和 128 GB 内存。[预售文里的
 
 NInfer 读三份 1M 材料，首次和追问都找齐了记录。第一次问，首字中位数是 **268.48 秒**。预读后再问，三次的中位数是 **22.74 秒**。如果只看这两个数，很容易漏掉第一份材料。
 
-![图 09　同一份百万 token 材料，两种问法各等多久？](images/09-first-token.png)
+<p align="center">
+  <a href="images/09-first-token.png"><img src="images/09-first-token.png" alt="图 09　同一份百万 token 材料，两种问法各等多久？" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 第 2、3 份都复用了约 95% 的输入，追问分别等了 22.74 秒和 19.17 秒，中位数 **20.96 秒**。在这之前，光预读就分别花了约 **454 秒和 299 秒**。
 

@@ -39,9 +39,13 @@
 
 **怎样读这组日志？** 右侧的 C1 和 C4 分别代表同时提交一份和四份。TTFT 记录首字等待。日志左侧的两台机器数据来自同一时刻的采样。
 
-![PP2 测速日志回放。左侧是同一时刻的两台 Spark，右侧是三轮测速结果。](images/pp2-log.png)
+<p align="center">
+  <a href="images/pp2-log.png"><img src="images/pp2-log.png" alt="PP2 测速日志回放。左侧是同一时刻的两台 Spark，右侧是三轮测速结果。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
-![双副本测速日志回放。C1 表示单路，C4 表示四路同时提交。](images/replicas-log.png)
+<p align="center">
+  <a href="images/replicas-log.png"><img src="images/replicas-log.png" alt="双副本测速日志回放。C1 表示单路，C4 表示四路同时提交。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 单路只交一份材料，双副本只会用到一台。TP2 同时用到两台，首字等了 20.70 秒，答完用了 43.56 秒。在这组测试中，单路和四路的 TP2 都慢于单机。
 

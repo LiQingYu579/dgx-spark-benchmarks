@@ -1,6 +1,8 @@
 # 两台 DGX Spark 跑 Qwen4，怎么部署才适合多人共用？
 
-![NInfer 首次读入 50K 长文，单机两路与双副本四路的单条答完时间中位数分别为 15.75 秒和 15.88 秒](images/00-dual-spark.png)
+<p align="center">
+  <a href="images/00-dual-spark.png"><img src="images/00-dual-spark.png" alt="NInfer 首次读入 50K 长文，单机两路与双副本四路的单条答完时间中位数分别为 15.75 秒和 15.88 秒" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 [上一篇](../single/README.md)，我们用一台 DGX Spark 跑 Qwen4-35B-A3B。两份 50K 长文同时交，等一份回答大约要 16 秒。加到四份，就得等近半分钟。
 
@@ -14,13 +16,17 @@
 
 两台 DGX Spark 都搭载 GB10，各有 128 GB 统一内存。开发者通过办公室局域网登录、提交请求。两台合跑一个模型时，节点之间通过 **ConnectX-7 高速直连**交换计算结果。
 
-![两台 DGX Spark 的局域网接入和 ConnectX-7 高速直连](images/01-network.png)
+<p align="center">
+  <a href="images/01-network.png"><img src="images/01-network.png" alt="两台 DGX Spark 的局域网接入和 ConnectX-7 高速直连" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 ### 两台 Spark 已经互通，TP2 为什么还连不上？
 
 两台 Spark 的 RJ45 网口照常接入局域网。我们用一根 QSFP DAC 线把两端的 0 号口连起来，再用 [NVIDIA Sync 的 Cluster Assistant](https://build.nvidia.com/spark/connect-multiple-sparks) 配置直联网卡和节点间的 SSH。两端都能用直连地址访问对方，端口协商速率为 **200 Gb/s**。
 
-![两端直连接口的端口速率与互通记录。](images/05-link.png)
+<p align="center">
+  <a href="images/05-link.png"><img src="images/05-link.png" alt="两端直连接口的端口速率与互通记录。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 第一次启动 TP2，服务却一直连不上另一台。翻看日志才发现，Gloo 正在尝试连接一个指向本机的回环地址。我们分别在两台机器上把 `GLOO_SOCKET_IFNAME` 和 `NCCL_SOCKET_IFNAME` 设为各自的直联网卡名。重新启动，第一次问答顺利返回。
 
@@ -30,15 +36,21 @@ Qwen4-35B-A3B 的这份 FP8 权重，单台就能装下。接入第二台后，�
 
 **张量并行（TP2）把同一层的计算分给两台。** 以一次矩阵运算为例，A 和 B 各算一部分，再交换结果。四份代码里的每一份都要经过两台机器。
 
-![张量并行（TP2），同一层的计算分给两台。](images/02-tp2.png)
+<p align="center">
+  <a href="images/02-tp2.png"><img src="images/02-tp2.png" alt="张量并行（TP2），同一层的计算分给两台。" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 **流水线并行（PP2）把模型按层分成前后两段。** A 算完前半段，把中间结果传给 B。B 接着处理第一份代码时，A 就可以开始处理下一份。
 
-![流水线并行（PP2），两台分别处理前一段和后一段。](images/03-pp2.png)
+<p align="center">
+  <a href="images/03-pp2.png"><img src="images/03-pp2.png" alt="流水线并行（PP2），两台分别处理前一段和后一段。" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 **双副本让两台各自处理完整的请求。** 这轮测速时，A 处理第 1、3 份代码，B 处理第 2、4 份。每份代码从读入到答完，始终由一台机器处理。
 
-![双副本，每台独立处理两条请求。](images/04-replicas.png)
+<p align="center">
+  <a href="images/04-replicas.png"><img src="images/04-replicas.png" alt="双副本，每台独立处理两条请求。" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 模型更大时，拆分权重还能解决容量问题。我们曾把约 139 GB 的 Qwen3-235B NVFP4 权重分到两台 Spark 上，跑通了跨文件退款逻辑的修复测试。这次的 Qwen4 单机就能装下，选哪种部署，主要看等待时间。
 
@@ -77,7 +89,9 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 **四份长文一起交，PP2 抢先 1.17 秒出字，双副本反倒早 5.58 秒答完。** 两台各读两份，双副本的单条出字速度达到 21.54 token/s，超过 PP2 的 16.39 token/s。写满 512 个 token，双副本比单机早 27.82 秒答完。TP2 在单路和四路都慢于单机。
 
-![双副本实测日志。右下角 50000 in / C4 对应四份长文同时提交，整批吞吐为 48.7 token/s。](images/replicas-log.png)
+<p align="center">
+  <a href="images/replicas-log.png"><img src="images/replicas-log.png" alt="双副本实测日志。右下角 50000 in / C4 对应四份长文同时提交，整批吞吐为 48.7 token/s。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 四份长文一共生成 2,048 个 token。除以从提交到收齐四份回答的时间，就得到了**整批吞吐**。单机每秒生成 29.03 个 token，双副本每秒生成 48.73 个，快了 67.9%。
 
@@ -200,7 +214,9 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 两次都答对了，结果是 `561778`。从短题发出算起，单机用了 1.29 秒答完。换成双副本，A 还在读长文件，B 接到短题后只用了 0.40 秒。
 
-![同一道查函数题的两次回答。节点、返回值和等待时间来自逐条请求及分配记录。](images/record-1.png)
+<p align="center">
+  <a href="images/record-1.png"><img src="images/record-1.png" alt="同一道查函数题的两次回答。节点、返回值和等待时间来自逐条请求及分配记录。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 接着，我们在第 0.2 秒加发第二份 50K 清单。短题仍在第 1 秒到达，这回两台机器都在读长文件。
 
@@ -227,7 +243,9 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 表里的 1.38 秒和 1.41 秒是两组各自的中位数，取自不同轮次。把同一轮的两次回答放在一起，才能看出这一轮谁先答完。
 
-![两条长任务在运行时，第 6 轮和第 7 轮查函数的实际耗时。](images/paired-timing.png)
+<p align="center">
+  <a href="images/paired-timing.png"><img src="images/paired-timing.png" alt="两条长任务在运行时，第 6 轮和第 7 轮查函数的实际耗时。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 对照图里的两轮，每轮两边的答案都一字不差，长度都是 23 个 token。第 6 轮，首字之后两边都分 3 批发完，双副本早 69 毫秒答完。
 
@@ -243,7 +261,9 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 **专留一台查函数，短题快了约 1 秒，第二份长文却多等了 7.65 秒。** 查函数从 1.41 秒缩短到 0.40 秒。两份长文都交给 B，第二份从 8.73 秒延长到 16.38 秒。
 
-![两份长清单和一道短题按顺序到达。图中标出 10 次测试的答完时间中位数。](images/tasks.png)
+<p align="center">
+  <a href="images/tasks.png"><img src="images/tasks.png" alt="两份长清单和一道短题按顺序到达。图中标出 10 次测试的答完时间中位数。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 再跟单机比一比。第二份长文件有 50,028 个 token，两边回答的长度中位数都是 57 个 token。换成双副本，首字等待从 16.20 秒降到 8.43 秒，答完时间从 16.56 秒降到 8.73 秒。**省下的 7.83 秒里，7.77 秒都在首字出现之前。**
 
@@ -280,7 +300,9 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 **A 接了六成请求，却有 81% 的采样时间在空闲。** 每 20 条请求里，A 读 12 份短清单，合计约 24K。B 只接 5 份中清单和 3 份长清单，加起来却有约 190K，平均排着 6.33 条请求。
 
-![固定分工的 5 分钟里，A 接到 144 道短题，B 接到 96 道中长题。](images/route.png)
+<p align="center">
+  <a href="images/route.png"><img src="images/route.png" alt="固定分工的 5 分钟里，A 接到 144 道短题，B 接到 96 道中长题。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 让空闲的 A 也接长题后，达标数从 151 条升到 235 条。这一轮的 36 道长题全都及时返回了，5 道没通过答案验收。其中 3 道在 JSON 前多了一个 `</think>`，另 2 道格式正确，数值答错了。
 
@@ -320,13 +342,17 @@ TP2 和 PP2 要在计算过程中交换数据，这次用两台 Spark 之间的�
 
 我们保持三种题的比例，把双副本每分钟收到的请求加到 56 条。第一轮的半小时里，1,680 条请求分到了两台机器上，两台 GPU 的平均利用率都超过了 80%。
 
-![双副本每分钟接 56 条。图中为第一轮半小时内两台机器各自的请求量和 GPU 利用率。](images/record-2.png)
+<p align="center">
+  <a href="images/record-2.png"><img src="images/record-2.png" alt="双副本每分钟接 56 条。图中为第一轮半小时内两台机器各自的请求量和 GPU 利用率。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 **请求量翻倍，每分钟按时答对的数量达到原来的 2.28 倍。** 单机每分钟接 28 条，平均 24.2 条达标。双副本每分钟接 56 条，平均 55.2 条达标。
 
 为什么超过两倍？双副本接的请求更多，达标率也更高。三轮合计，单机达标率为 86.5%（2,180/2,520），双副本为 98.6%（4,970/5,040）。
 
-![三轮测试中，单机与双副本都做过的 1,512 道短题。按题号逐一核对首字等待。](images/record-3.png)
+<p align="center">
+  <a href="images/record-3.png"><img src="images/record-3.png" alt="三轮测试中，单机与双副本都做过的 1,512 道短题。按题号逐一核对首字等待。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 把三组都做过的 1,512 道短题按题号对齐，双副本每分钟接 56 条时，只有 **3 道**等首字超过两秒，最慢的一道用了 2.58 秒。单机每分钟接 28 条时有 211 道超过两秒。开头的 1.47 秒、0.40 秒和 1.20 秒，就是这批短题各自的答完时间中位数。
 
