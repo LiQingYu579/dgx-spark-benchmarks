@@ -26,7 +26,7 @@
 
 借 SSD 按需读取权重，DeepSeek V4.1 Flash 在半小时单路短题测试里，首字中位约 **5.6 秒**，答完约 **9.8 秒**。文中还测了 Qwen 的短问答、长文提取，以及本地生图、改图和带声视频。
 
-[打开单机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/single/) · [读单机实测](single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F.md)
+[打开单机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/single/) · [图文 Markdown](single/128%20GB%20%E8%B7%91%E8%B5%B7%20366%20GB%20%E7%9A%84%20DeepSeek%EF%BC%8C%E4%B8%80%E5%8F%B0%20DGX%20Spark%20%E8%83%BD%E5%B9%B2%E5%A4%9A%E5%B0%91%E6%B4%BB%EF%BC%9F.md) · [可编辑表格版](single/editable.md)
 
 ### 双机｜两台 DGX Spark 跑大模型，合跑一份，还是各跑一份？
 
@@ -34,4 +34,4 @@
 
 半小时内，TP2 和双副本都答完了 720 条请求。逐条对照其中的 648 条短问题，双副本平均每条少等 **31.35 秒**，其中 **22.22 秒**省在首字之后。
 
-[打开双机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/dual/) · [读双机实测](dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F.md)
+[打开双机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/dual/) · [图文 Markdown](dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F.md) · [可编辑表格版](dual/editable.md)
