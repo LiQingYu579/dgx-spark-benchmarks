@@ -34,6 +34,4 @@
 
 半小时内，TP2 和双副本都答完了 720 条请求。逐条对照其中的 648 条短问题，双副本平均每条少等 **31.35 秒**，其中 **22.22 秒**省在首字之后。
 
-![Qwen3.8-Flash-Next 同题对照，648 条短问题的平均答完时间从 TP2 的 47.79 秒缩短到双副本的 16.44 秒](dual/images/10-paired.png)
-
 [打开双机互动版](https://liqingyu579.github.io/dgx-spark-benchmarks/dual/) · [读双机实测](dual/%E4%B8%A4%E5%8F%B0%20DGX%20Spark%20%E8%B7%91%E8%B5%B7%E4%BA%86%20320B%20%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%B0%81%E8%BF%98%E5%9C%A8%E6%8E%92%E9%98%9F%EF%BC%9F.md)
