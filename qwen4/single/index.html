@@ -466,6 +466,27 @@ html:not(.paused) .race.arrive .runbar:before{background:var(--track);animation:
  .desk+article #cache .section-title{margin-top:28px}
 }
 </style>
+<style>
+#answer .savings{padding-block:8px;list-style:none;counter-reset:stage}
+#answer .savings li{position:relative;padding:17px 0 17px 2.15em;counter-increment:stage}
+#answer .savings li+li{border-top:1px solid #dcd6f3}
+#answer .savings li:before{content:'0' counter(stage);position:absolute;left:0;top:1.23em;color:#5432bd;font:600 17px/1.6 var(--digits)}
+#answer .choose{margin:30px 0 13px}
+#answer .choices-list{margin:0 0 24px;padding-left:1.18em}
+#answer .choices-list li::marker{color:var(--violet)}
+#answer .choices-list p{margin:11px 0;text-align:left;text-wrap:pretty}
+#answer .repro{border-left:3px solid #b7a7fb;padding:0 0 0 1em;margin:26px 0}
+#answer .repro p{font-size:15px;margin:3px 0;line-height:1.8;color:#53516d;text-align:left}
+#answer .repro strong{color:var(--ink)}
+#answer .follow{border-top:1px solid var(--line);padding-top:20px;text-align:left;text-wrap:pretty}
+#answer .follow .source{font-size:inherit;font-weight:650}
+@media(max-width:700px){
+  #answer .savings li{padding:13px 0 13px 1.7em}
+  #answer .savings li:before{font-size:15px;top:1.1em}
+  #answer .choose{font-size:20px}
+}
+@media print{#answer li,#answer .repro{break-inside:avoid}}
+</style>
 </head>
 <body>
 <header><div class="toolbar">
@@ -621,7 +642,21 @@ html:not(.paused) .race.arrive .runbar:before{background:var(--track);animation:
     <div class="dv-tag"><span>直接问</span><b>268.48 秒</b></div>
     <div class="dv-lane" aria-hidden="true"><i style="width:44.74739040748682%"></i></div>
     <div class="dv-tag"><span>预读后问</span><b>预读 298.80 秒 <u>＋</u> <strong>等 19.17 秒</strong></b></div>
-    <div class="dv-lane dv-split" aria-hidden="true"><i style="width:49.79997943547399%"></i><i style="width:3.1951050453353673%"></i></div></div><div class="dv-axis"><span>0</span><span>2 分</span><span>4 分</span><span>6 分</span><span>8 分</span><span>10 分</span></div></div><div class="note">每排都从零开始。紫色一段从发出追问算起，前面的浅色一段是另一次预读。三份材料的两种问法都找齐了记录。</div></figure><p>第 2、3 份都复用了约 95% 的输入，追问分别等了 <span class="metric">22.74 秒</span>和 <span class="metric">19.17 秒</span>，中位数 <strong><span class="metric">20.96 秒</span></strong>。在这之前，光预读就分别花了约 <strong><span class="metric">454 秒</span>和 <span class="metric">299 秒</span></strong>。</p><p>第 1 份的实际复用率为 90.52%，追问却等了 <strong><span class="metric">306.33 秒</span></strong>才出首字，比从头读还多等约 <span class="metric">46 秒</span>。仅凭命中率解释不了这次延迟。把预读时间算进去，三份材料都是直接提问更快。</p></section><section id="answer"><div class="section-title"><span>05</span><h2>从 48 到 200 token/s，哪一步最省时间？</h2></div><p><strong>保留官方 FP8 权重，换用 SGLang + DFlash2，省下的时间最多。</strong> 开头那道包裹清单题，两次调整合计节省了 <span class="metric">8.07 秒</span>，其中约七成来自第一步。</p><div class="conclusion"><p><strong>第一步，从 48 到 <span class="metric">109 token/s</span>，少等约 <span class="metric">5.7 秒</span>。</strong> 将 vLLM + MTP 换成 SGLang + DFlash2，首字晚了 <span class="metric">0.27 秒</span>，收齐 <span class="metric">512 个 token</span> 的时间却从 <strong><span class="metric">11.06 秒</span>降到 <span class="metric">5.35 秒</span></strong>。</p><p><strong>第二步，从 109 到 <span class="metric">205 token/s</span>，再省约 <span class="metric">2.4 秒</span>。</strong> 沿用 DFlash2，换成 NInfer 和 NVFP4 专家权重，草稿长度上限设为 <span class="metric">7 个 token</span>。输出同样数量的 token 只需 <strong><span class="metric">2.99 秒</span></strong>。</p></div><p>第二次调整每秒多生成约 <span class="metric">96 个 token</span>，超过第一次的 61 个，为什么反而省时更少？看首字之后的 <span class="metric">511 个 token</span> 就清楚了。vLLM 用了 <strong><span class="metric">10.68 秒</span></strong>，SGLang 只需 <strong><span class="metric">4.69 秒</span></strong>。到了这一步，即使生成速度再翻一倍，也只能再省约 <span class="metric">2.35 秒</span>。</p><p>再看正式复测的五道 50K 题。首次提问时，SGLang + DFlash2 的总耗时中位数比 vLLM + MTP 短 <strong><span class="metric">9.39 秒</span></strong>。预读后追问，NInfer 最快，总耗时中位数为 <strong><span class="metric">3.05 秒</span></strong>。每份材料预读约 95% 的输入另需约 <span class="metric">8 秒</span>。</p><p><strong>在 50K 单路追问中，<span class="metric">200 token/s</span> 可以复现。</strong> 后续复测时，NInfer 五次均输出了 <span class="metric">512 个 token</span>，出字速度中位数为 <strong><span class="metric">203.09 token/s</span></strong>。换成三道 50K 摘要题，出字速度中位数降至 <strong><span class="metric">97.5 token/s</span></strong>。同时提交四份新的 50K 材料时，单条请求的完整耗时中位数为 <strong><span class="metric">29.09 秒</span></strong>。</p><p>长文检索只需要返回三条记录的标签和校验码。500K 的三道追问，vLLM 的首字中位数是 <span class="metric">9.57 秒</span>，三题都没找齐记录。NInfer 的首字中位数是 <span class="metric">6.73 秒</span>，三题全部答对。</p><p>材料增加到百万 token 后，NInfer 的三次追问都找齐了记录。两次复用约 95% 的输入，分别等了 <span class="metric">19 秒</span>和 <span class="metric">23 秒</span>。另一次实际复用 90.52%，<strong><span class="metric">306.33 秒</span></strong>才出首字。</p><p><strong>从 48 到 <span class="metric">200 token/s</span>，缩短的是首字之后的生成时间。</strong> 开头那道 50K 追问，NInfer 用 <span class="metric">2.99 秒</span>就输出了 <span class="metric">512 个 token</span>。换成百万 token 的检索题，同样经过预读，最快的一次追问也要等 <span class="metric">19 秒</span>才出首字。</p></section></article>
+    <div class="dv-lane dv-split" aria-hidden="true"><i style="width:49.79997943547399%"></i><i style="width:3.1951050453353673%"></i></div></div><div class="dv-axis"><span>0</span><span>2 分</span><span>4 分</span><span>6 分</span><span>8 分</span><span>10 分</span></div></div><div class="note">每排都从零开始。紫色一段从发出追问算起，前面的浅色一段是另一次预读。三份材料的两种问法都找齐了记录。</div></figure><p>第 2、3 份都复用了约 95% 的输入，追问分别等了 <span class="metric">22.74 秒</span>和 <span class="metric">19.17 秒</span>，中位数 <strong><span class="metric">20.96 秒</span></strong>。在这之前，光预读就分别花了约 <strong><span class="metric">454 秒</span>和 <span class="metric">299 秒</span></strong>。</p><p>第 1 份的实际复用率为 90.52%，追问却等了 <strong><span class="metric">306.33 秒</span></strong>才出首字，比从头读还多等约 <span class="metric">46 秒</span>。仅凭命中率解释不了这次延迟。把预读时间算进去，三份材料都是直接提问更快。</p></section><section id="answer"><div class="section-title"><span>05</span><h2>从 48 到 <span class="metric">200 token/s</span>，哪一步最省时间？</h2></div>
+<p><strong>省时最多的那一步，我们连模型权重都没换。</strong> 开头那道 50K 包裹清单题，预读后再问，收齐 <span class="metric">512 个 token</span> 的时间从 <span class="metric">11.06 秒</span>缩短到 <span class="metric">2.99 秒</span>，一共省了 <strong><span class="metric">8.07 秒</span></strong>。</p>
+<ol class="conclusion savings">
+<li><p><strong>保留官方 FP8，省下 <span class="metric">5.72 秒</span>，约占七成。</strong> 把 vLLM + MTP 换成 SGLang + DFlash2，出字速度从 48 提到 <span class="metric">109 token/s</span>。首字晚了 <span class="metric">0.27 秒</span>，生成余下的 <span class="metric">511 个 token</span> 却快了近 <span class="metric">6 秒</span>。</p></li>
+<li><p><strong>换用 NInfer 和 NVFP4 专家权重，再省 <span class="metric">2.35 秒</span>。</strong> 沿用 DFlash2，出字速度从 109 提到 <span class="metric">205 token/s</span>。上一步已经把首字后的生成时间压到 <span class="metric">4.69 秒</span>，即使速度再翻一倍，也只能再省两秒多。</p></li>
+</ol>
+<h3 class="choose">在自己的 Spark 上，怎么选？</h3>
+<ul class="choices-list">
+<li><p><strong>已有官方 FP8 权重，先试 SGLang + DFlash2。</strong> 五道 50K 题都从头读，答完时间的中位数比 vLLM + MTP 短了 <span class="metric">9.39 秒</span>。</p></li>
+<li><p><strong>需要按固定格式整理清单，优先试 NInfer + DFlash2。</strong> 预读后单路追问，出字速度能到约 <span class="metric">200 token/s</span>。换成写摘要，中位数就降到了 <span class="metric">97.5 token/s</span>。</p></li>
+<li><p><strong>百万 token 的长文只查一次，直接问更快。</strong> 三份材料中，最快的一次追问只等了 <span class="metric">19 秒</span>就出首字，可光预读就花了近 <span class="metric">5 分钟</span>。</p></li>
+</ul>
+<aside class="repro"><p><strong>复现 <span class="metric">200 token/s</span> 的关键设置</strong></p><p>Qwen4-35B-A3B 使用 NVFP4 专家权重和 FP8 KV 缓存。NInfer 开启 DFlash2，草稿上限为 <span class="metric">7 个 token</span>，预填充分块和缓存检查点间隔均为 <span class="metric">1,024 个 token</span>。这组 50K 测试每份材料预读约 <span class="metric">8 秒</span>，追问时实际复用约 95% 的输入。</p></aside>
+<p class="follow">用 NInfer 同时读两份 50K 新材料，单条答完的中位数约为 <span class="metric">16 秒</span>。加到四份，就得等近半分钟。<a class="source" href="../dual/index.html">再加一台 Spark，四份一起交也能回到 <span class="metric">16 秒</span>吗？</a></p>
+</section></article>
 <footer><span>DGX Spark　/　Qwen4-35B-A3B</span><a href="#top">回到开头 ↑</a></footer>
 </div>
 </main>
