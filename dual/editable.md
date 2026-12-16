@@ -8,7 +8,9 @@
 
 超大模型又是另一种情况。**GLM-5.3-Flash（320B）** 的权重约 178 GB，一台 Spark 的内存放不下，分到两台就能全部装下。它从近 50 万 token 的材料里找齐了三个编号，首字等了 **4 分 9 秒**。
 
-![Qwen3.8-Flash-Next（FP4-Local）同时处理四份 32K 材料，每台 Spark 各读两份，单条答完中位数缩短近 30 秒](images/00-q38.png)
+<p align="center">
+  <a href="images/00-q38.png"><img src="images/00-q38.png" alt="Qwen3.8-Flash-Next（FP4-Local）同时处理四份 32K 材料，每台 Spark 各读两份，单条答完中位数缩短近 30 秒" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3.8-Flash-Next · 四份 32K 材料同时提交</summary>
@@ -28,13 +30,17 @@
 
 两台 DGX Spark 都搭载 NVIDIA GB10，各有 128 GB 统一内存。开发者照常通过办公室局域网提交请求。两台主机之间另用 ConnectX-7 高速直连，供分布式推理交换数据。
 
-![开发者从局域网提交请求，两台 Spark 之间通过 ConnectX-7 直连](images/01-network.png)
+<p align="center">
+  <a href="images/01-network.png"><img src="images/01-network.png" alt="开发者从局域网提交请求，两台 Spark 之间通过 ConnectX-7 直连" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 我们用一根 DAC 线连接两台机器靠近 RJ45 的 QSFP 0 号口，通过 NVIDIA Sync 的 Cluster Assistant 配置网卡和节点间 SSH。端口协商速率为 200 Gb/s。两块 GPU 实际交换数据时，64 MiB 消息的 NCCL AllReduce 有效吞吐约为 2.82 GB/s。
 
 两台连通后，一条请求怎么走，取决于模型怎么部署。
 
-![三种分工方式。TP2 拆分同一层，PP2 分配前后层，双副本分配不同请求](images/02-split.png)
+<p align="center">
+  <a href="images/02-split.png"><img src="images/02-split.png" alt="三种分工方式。TP2 拆分同一层，PP2 分配前后层，双副本分配不同请求" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 三种双机部署的分工</summary>
@@ -97,7 +103,9 @@
 
 再换两款使用 FP8 权重的模型，**Qwen3-32B** 和 **Qwen3-30B-A3B**。两者都用 128 个 token 的提示词，每次只发一条请求，固定生成 1,024 个 token。
 
-![Qwen3-32B 与 Qwen3-30B-A3B 分别在单机和 TP2 上生成 1,024 个 token](images/03-generation.png)
+<p align="center">
+  <a href="images/03-generation.png"><img src="images/03-generation.png" alt="Qwen3-32B 与 Qwen3-30B-A3B 分别在单机和 TP2 上生成 1,024 个 token" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 输入 128、输出 1,024 个 token · 首轮答完中位数</summary>
@@ -130,7 +138,9 @@ Qwen3-32B 三轮都从约 175 秒缩到 90 秒。Qwen3-30B-A3B 的一轮对照�
 
 输入缩到 2K，每条写满 512 个 token。四路时，单机、TP2、PP2 和双副本的首字中位数依次是 **3.54、2.88、3.72 和 2.03 秒**。双副本最早出字，整批吞吐却是 TP2 更高。
 
-![Qwen3.8-Flash-Next（FP4-Local）开启 MTP 后，四种部署的整批吞吐。每条输入 2K，输出 512 个 token，数值越高，整批完成得越快](images/fig2.png)
+<p align="center">
+  <a href="images/fig2.png"><img src="images/fig2.png" alt="Qwen3.8-Flash-Next（FP4-Local）开启 MTP 后，四种部署的整批吞吐。每条输入 2K，输出 512 个 token，数值越高，整批完成得越快" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3.8-Flash-Next · 每条输入 2K、输出 512 个 token</summary>
@@ -188,7 +198,9 @@ TP2 把两台机器的算力用在同一份模型上，所有请求也都集中�
 
 再从 TP2 和双副本的记录中挑出同一对请求。把长文提交的时刻记作第 0 秒，短问题在第 2.5 秒到达。
 
-![Qwen3.8-Flash-Next 混合负载测试第 10 分钟的两条请求。条形右端是答完时刻，短题比长题晚 2.5 秒提交](images/fig7.png)
+<p align="center">
+  <a href="images/fig7.png"><img src="images/fig7.png" alt="Qwen3.8-Flash-Next 混合负载测试第 10 分钟的两条请求。条形右端是答完时刻，短题比长题晚 2.5 秒提交" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 第 10 分钟 · 以长文提交时刻为 0 秒</summary>
@@ -212,7 +224,9 @@ TP2 下，长文在第 14.60 秒开始出字，短题紧随其后。短题从提
 
 短题要在 2 秒内出首字，长题放宽到 30 秒。开始回答后，平均每秒至少生成 10 个 token，并且写满 256 个 token，才算达标。这里考察响应速度，回答内容另用五道题验收。
 
-![Qwen3.8-Flash-Next（FP4-Local）开启 MTP，四种部署分别重放同一份请求计划。未发出的请求也算在 720 条里。](images/11-four-mix.png)
+<p align="center">
+  <a href="images/11-four-mix.png"><img src="images/11-four-mix.png" alt="Qwen3.8-Flash-Next（FP4-Local）开启 MTP，四种部署分别重放同一份请求计划。未发出的请求也算在 720 条里。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 半小时混合负载 · 每轮计划 720 条</summary>
@@ -251,7 +265,9 @@ TP2 和双副本都交齐了 720 份答案。TP2 的短题有 36 条及时出字
 
 但提问的人只关心自己的答案什么时候到。我们把 TP2 和双副本的 648 条短题按输入和到达顺序逐条配对。双副本有 38 条比 TP2 晚出首字，最后却 **648 条都更早答完**。
 
-![Qwen3.8-Flash-Next 在 TP2 和双副本下回答 648 条短题的平均耗时。先按逐条计时计算差值，图中各项分别四舍五入。](images/10-paired.png)
+<p align="center">
+  <a href="images/10-paired.png"><img src="images/10-paired.png" alt="Qwen3.8-Flash-Next 在 TP2 和双副本下回答 648 条短题的平均耗时。先按逐条计时计算差值，图中各项分别四舍五入。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 648 条配对短题 · 各阶段平均用时</summary>
@@ -276,7 +292,9 @@ DeepSeek V4.1 Flash 1017 的 Q2 权重文件约 366 GB。单台 128 GB 的 Spark
 
 四道短题的答完中位数从 **9.06 秒降到 4.87 秒**。三道约 33.7K 的材料题却从 **73.70 秒降到 63.66 秒**，只缩短了约 14%。为什么差距这么大？
 
-![DeepSeek V4.1 Flash 1017（Q2）只需输出 11 个 token，双机主要缩短了首字前的等待](images/07-deepseek.png)
+<p align="center">
+  <a href="images/07-deepseek.png"><img src="images/07-deepseek.png" alt="DeepSeek V4.1 Flash 1017（Q2）只需输出 11 个 token，双机主要缩短了首字前的等待" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · DeepSeek V4.1 Flash 1017 · 同一道题输入 33,653 个 token</summary>
@@ -294,7 +312,9 @@ DeepSeek V4.1 Flash 1017 的 Q2 权重文件约 366 GB。单台 128 GB 的 Spark
 
 我们用 TP2 把 **GLM-5.3-Flash（320B）** 分到两台 Spark 上，FP4-Local 权重约 178 GB。我们在材料约 8%、50% 和 91% 的位置各埋了一条记录，要求它交回三个编号。
 
-![GLM-5.3-Flash（320B，FP4-Local）在 499,936 个输入 token 中找到三条记录，首字约 4 分 9 秒](images/08-glm.png)
+<p align="center">
+  <a href="images/08-glm.png"><img src="images/08-glm.png" alt="GLM-5.3-Flash（320B，FP4-Local）在 499,936 个输入 token 中找到三条记录，首字约 4 分 9 秒" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · GLM-5.3-Flash · 320B 双机 TP2 检索</summary>
@@ -311,7 +331,9 @@ DeepSeek V4.1 Flash 1017 的 Q2 权重文件约 366 GB。单台 128 GB 的 Spark
 
 这次用 PP2 部署 **Qwen3-235B-A22B-Instruct-2507**，NVFP4 权重约 139 GB。我们让单机上的 Qwen3-30B-A3B 和双机上的 Qwen3-235B 修同样的三处代码缺陷，再用独立测试验收补丁。看其中一笔实付 100 分的订单。
 
-![Qwen3-235B-A22B-Instruct-2507 的补丁通过了退款测试。已经退了 70 分，拒绝再退 31 分后，同一个退款编号仍可申请退 30 分](images/09-refund.png)
+<p align="center">
+  <a href="images/09-refund.png"><img src="images/09-refund.png" alt="Qwen3-235B-A22B-Instruct-2507 的补丁通过了退款测试。已经退了 70 分，拒绝再退 31 分后，同一个退款编号仍可申请退 30 分" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 三道跨文件修复题 · 独立测试结果</summary>

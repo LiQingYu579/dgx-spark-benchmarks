@@ -10,7 +10,9 @@
 
 日常写代码、查资料，能常驻内存的 Qwen 更合适。我们还用这台 Spark 画了一只红茶壶，生成了一段带声音的咖啡短片。
 
-![DeepSeek V4.1 Q2 权重文件约 366 GB，借 SSD 在 128 GB Spark 上运行](media/01-deepseek-capacity.gif)
+<p align="center">
+  <a href="media/01-deepseek-capacity.gif"><img src="media/01-deepseek-capacity.gif" alt="DeepSeek V4.1 Q2 权重文件约 366 GB，借 SSD 在 128 GB Spark 上运行" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · DeepSeek V4.1 Flash 1017 · Q2</summary>
@@ -26,7 +28,9 @@
 
 </details>
 
-![DGX Spark 开箱实拍，桌上是主机、电源适配器、线缆和快速上手指南](media/02-spark-unboxed.jpg)
+<p align="center">
+  <a href="media/02-spark-unboxed.jpg"><img src="media/02-spark-unboxed.jpg" alt="DGX Spark 开箱实拍，桌上是主机、电源适配器、线缆和快速上手指南" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 *开箱后的 DGX Spark 主机、电源适配器、线缆和快速上手指南。*
 
@@ -36,7 +40,9 @@
 
 ### DGX Spark 背部接口
 
-![DGX Spark 背板实拍，电源键和四个 USB-C 在左侧，HDMI、RJ45 和两个 QSFP 口在右侧](media/03-spark-rear-panel.jpg)
+<p align="center">
+  <a href="media/03-spark-rear-panel.jpg"><img src="media/03-spark-rear-panel.jpg" alt="DGX Spark 背板实拍，电源键和四个 USB-C 在左侧，HDMI、RJ45 和两个 QSFP 口在右侧" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 面向背板，从左到右依次是电源键、供电用 USB‑C、另外三个 USB‑C、HDMI、10GbE RJ45 和两个 ConnectX‑7 QSFP 口。原装电源接供电口，普通网线插 RJ45 接入局域网。
 
@@ -204,7 +210,10 @@ Spark的CPU和GPU使用共享内存，操作系统、模型权重、KV缓存及�
 | Qwen3-32B FP8 | 6.279 | 24.585 | 6.043 | 21.615 | 36.459 |
 | Qwen3-30B-A3B FP8 | 50.816 | 113.114 | 47.057 | 102.734 | 143.068 |
 
-![图16：2K输入下三个Qwen配置的吞吐对比。并发增加后的数值为整组总吞吐，具体数据与上表一致。](media/04-qwen2k.png)
+<p align="center">
+  <a href="media/04-qwen2k.png"><img src="media/04-qwen2k.png" alt="图16：2K输入下三个Qwen配置的吞吐对比。并发增加后的数值为整组总吞吐，具体数据与上表一致。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图16：2K 输入下三种 Qwen 配置的总输出吞吐。
 
 > **30B-A3B 的总吞吐最高，每增加一档并发带来的相对增幅却更小。** 它从单路到四路增至约 2.18 倍，四路到八路再增约 39.3%。给多人共用时，还要结合每条请求的首字和答完时间。
@@ -253,7 +262,9 @@ Qwen 官方模型说明列出总参数约 30.5B，每个 token 激活约 3.3B �
 
 数值为三轮组内统计的中位数。单路三对吞吐差异均不足0.4%；四路配对比值分别为1.045、1.048、1.049，中位高约4.77%。首段等待是客户端HTTP指标，吞吐是整组总产出。不同框架/CUDA/内核与自然输出长度共同构成部署差异。
 
-![24题双引擎三轮对照](media/05-qwen-practical24-three-rounds.png)
+<p align="center">
+  <a href="media/05-qwen-practical24-three-rounds.png"><img src="media/05-qwen-practical24-three-rounds.png" alt="24题双引擎三轮对照" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 这批新增了实际的代码执行检查。所有正式计时结束后，生成的Python在断网、非root及资源限制容器中运行冻结独立用例。六个函数题五个通过；失败的一题用`record.get('status')`，把缺失字段与`None`混在一起，违反缺失值记为`unknown`的要求。资料问答中，两题把明确的否定答成`null`；结构化整理还出现JSON外加Markdown、漏总例数和漏“异步”变更。这些问题在两套引擎中都存在，换框架没有解决回答内容。
 
@@ -268,7 +279,9 @@ Qwen 官方模型说明列出总参数约 30.5B，每个 token 激活约 3.3B �
 | BF16 GGUF | 14.884 | 41.111 | 91.367 | 355.191 | 3.454 / 4.226 |
 | Q4_K_M GGUF | 40.770 | 116.376 | 47.477 | 136.227 | 1.314 / 1.599 |
 
-![同一 8B 的 BF16 和 Q4。动图分别比较权重文件和单路短题完成中位](media/06-qwen8b-q4.gif)
+<p align="center">
+  <a href="media/06-qwen8b-q4.gif"><img src="media/06-qwen8b-q4.gif" alt="同一 8B 的 BF16 和 Q4。动图分别比较权重文件和单路短题完成中位" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3-8B · 权重大小与单路等待</summary>
@@ -280,7 +293,9 @@ Qwen 官方模型说明列出总参数约 30.5B，每个 token 激活约 3.3B �
 
 </details>
 
-![同一8B的BF16与Q4三轮短任务对照](media/07-llama-bf16-q4-practical24.png)
+<p align="center">
+  <a href="media/07-llama-bf16-q4-practical24.png"><img src="media/07-llama-bf16-q4-practical24.png" alt="同一8B的BF16与Q4三轮短任务对照" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 表中为三轮组内统计的中位数。Q4 的单路和四路总吞吐分别是 BF16 的 2.74 和 2.83 倍，CUDA 模型缓冲从 14436.18 降至 4455.34 MiB。Q4 自身从单路加到四路，总产出约增至 2.85 倍，单条请求仍要多等约 0.29 秒。BF16 自然输出为 1229 tokens，Q4 为 1310～1341 tokens。两种格式用同版 llama.cpp 测试，与前面的容器部署还存在 CUDA 和框架环境差异。
 
@@ -290,7 +305,9 @@ Qwen 官方模型说明列出总参数约 30.5B，每个 token 激活约 3.3B �
 
 **四位权重与注意力耗时。** 四配置剖析覆盖8B BF16/Q4与35B MTP关闭/开启，各采2K、8K、32K输入及C1/C4，共24个阶段、60条主要诊断请求。下面的比例是单路首字后窗口内累计GPU内核时间的组成，剖析耗时不替换前面三轮正常测速。
 
-![上下文长度与模型GPU内核组成](media/08-model-kernel-composition.png)
+<p align="center">
+  <a href="media/08-model-kernel-composition.png"><img src="media/08-model-kernel-composition.png" alt="上下文长度与模型GPU内核组成" width="520" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · 8B 和 35B · 首字后 GPU 内核耗时占比</summary>
@@ -337,7 +354,11 @@ Qwen 官方模型说明列出总参数约 30.5B，每个 token 激活约 3.3B �
 | C4 | 3 | 51.891 | 65.402 | 1.260× |
 
 C1的三个配对比值中位数约为1.340，吞吐提升约34.0%；C4约为1.260，提升约26.0%。C1三轮关闭组共输出6532 tokens、开启组6544；C4分别为6482和6582。两组总输出量接近，整体收益并非靠大量少生成内容获得。
-![图18：EAGLE3三轮配对结果。单路与四路分别统计，全部配对均有吞吐收益。](media/09-eagle3.png)
+
+<p align="center">
+  <a href="media/09-eagle3.png"><img src="media/09-eagle3.png" alt="图18：EAGLE3三轮配对结果。单路与四路分别统计，全部配对均有吞吐收益。" width="520" style="max-width:100%;height:auto;"></a>
+</p>
+
 图18：EAGLE3三轮配对结果。单路与四路分别统计，全部配对均有吞吐收益。
 
 **首段和答完等待。** 吞吐描述整组的生成产出，交互体验还取决于首段文字何时出现、整条回答何时结束。下表每项都是三个组内统计值的中位数，没有把全部请求混合后再计算一个新中位数。
@@ -372,7 +393,9 @@ C1的三个配对比值中位数约为1.340，吞吐提升约34.0%；C4约为1.2
 | 8B BF16 / vLLM26.10 | 13.515 | 50.227 | 3.808 | 3.699 | 120.749 |
 | 30B-A3B FP8 / vLLM25.11 | 47.243 | 88.373 | 1.081 | 2.194 | 296.074 |
 
-![同题短任务中的30B与8B部署取舍](media/10-qwen8b-vs30b-practical24.png)
+<p align="center">
+  <a href="media/10-qwen8b-vs30b-practical24.png"><img src="media/10-qwen8b-vs30b-practical24.png" alt="同题短任务中的30B与8B部署取舍" width="580" style="max-width:100%;height:auto;"></a>
+</p>
 
 30B单路与四路总吞吐分别约为8B方案的3.50倍和1.76倍，首段等待中位为118.946/152.713ms；每组自然输出1244–1273 tokens，与8B的1229–1231接近。常驻后的短回答更快，启动却从约两分钟增至近五分钟。30B自身从C1到C4，总产出约1.87倍，请求完成中位也从1.081秒增至2.194秒，单人等待与合计产出仍需分开看。
 
@@ -396,7 +419,9 @@ C1的三个配对比值中位数约为1.340，吞吐提升约34.0%；C4约为1.2
 | 仅复制草稿 | 77.792 | 145.614 | 66.482 | 81.390 | 0.873 / 1.865 |
 | MTP＋复制草稿 | 139.372 | 237.002 | 66.582 | 104.789 | 0.480 / 1.079 |
 
-![TensorFold三模式的短任务吞吐与等待](media/11-tensorfold-mtp-short24.png)
+<p align="center">
+  <a href="media/11-tensorfold-mtp-short24.png"><img src="media/11-tensorfold-mtp-short24.png" alt="TensorFold三模式的短任务吞吐与等待" width="520" style="max-width:100%;height:auto;"></a>
+</p>
 
 表中为三轮组内统计值的中位数，总吞吐包含输入处理和客户端开销。MTP组合相对关闭草稿的配对吞吐比中位数为单路1.748倍、四路1.480倍；单路首字保持约67毫秒，四路首字却晚约24毫秒。它缩短了完成等待，并没有让所有延迟指标都下降。MTP组合自身从C1到C4，总产出约增至1.70倍，请求完成中位也从0.480秒增至1.079秒。
 
@@ -457,7 +482,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 表中为三轮组内统计值的中位数，答案46或48 tokens。32K从C1加到C4，总产出没有增加，请求完成中位却从11.126升到43.734秒。长输入能装下、能答对，与四个人同时使用时是否等得起，应分别判断；这里的总输出吞吐包含输入处理，不能当纯解码速度。本组chunked-prefill预算固定为2048 tokens。
 
-![32K 材料提取的完整等待，单路 11.1 秒，四路 43.7 秒](media/12-qwen-wait.gif)
+<p align="center">
+  <a href="media/12-qwen-wait.gif"><img src="media/12-qwen-wait.gif" alt="32K 材料提取的完整等待，单路 11.1 秒，四路 43.7 秒" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3-30B-A3B · 32K 检索</summary>
@@ -469,11 +496,15 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 </details>
 
-![长输入的首段等待与整组产出](media/13-long-context.png)
+<p align="center">
+  <a href="media/13-long-context.png"><img src="media/13-long-context.png" alt="长输入的首段等待与整组产出" width="520" style="max-width:100%;height:auto;"></a>
+</p>
 
 **30B 内核采样。** 上面的等待发生在哪个阶段？为定位耗时，沿用30B采集2K/32K输入、C1/C4的四组eager诊断数据，每请求固定输出64tokens。2K时专家矩阵内核占累计GPU内核时间约45.4%/42.8%，注意力为7.2%/13.5%；到32K时，注意力升至59.4%/63.5%。这包含输入和输出整个工作负载，和后面只统计首字后窗口的35B使用不同口径，也不把剖析墙钟当正常服务速度。短任务要看专家、线性和输出头，长材料则要把注意力与输入成本放到前面。
 
-![30B 普通 MoE 在单路和四路下，2K 与 32K 输入的 GPU 内核占比](media/14-moe-30b-kernel-stages.png)
+<p align="center">
+  <a href="media/14-moe-30b-kernel-stages.png"><img src="media/14-moe-30b-kernel-stages.png" alt="30B 普通 MoE 在单路和四路下，2K 与 32K 输入的 GPU 内核占比" width="640" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3-30B-A3B · 输入和生成阶段合计</summary>
@@ -497,7 +528,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 新材料首次读入仍需约1.38–1.39秒，已从这些统计中排除。测试先关闭、后开启缓存，每边一个服务实例；收益适用于已读公共前缀的复用。对反复询问同一材料的调用，它减少的是重复输入处理，首次读新材料仍要等待。
 
-![已热公共前缀的缓存开关对照](media/15-prefix-cache.png)
+<p align="center">
+  <a href="media/15-prefix-cache.png"><img src="media/15-prefix-cache.png" alt="已热公共前缀的缓存开关对照" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3-30B-A3B · 8K 材料追问</summary>
@@ -523,7 +556,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 单路32K的首字等待约5.2秒，MTP缩短后续短JSON生成，对完整请求只节省约0.17秒。四路32K开启时总吞吐6.479 tok/s，与单路6.491基本持平，完整请求却从5.489升至21.437秒；相对关闭MTP，四路首字等待还从13.667升至14.370秒。这里的总吞吐包含输入处理，四套事实不代表通用长文本准确率；原24题错误也仍存在。
 
-![35B长输入MTP与等待时间](media/16-tensorfold-mtp-context.png)
+<p align="center">
+  <a href="media/16-tensorfold-mtp-context.png"><img src="media/16-tensorfold-mtp-context.png" alt="35B长输入MTP与等待时间" width="460" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3.6-35B-A3B · 单路与四路</summary>
@@ -565,7 +600,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 持续调用重新关闭缓存，原24条短任务以C4闭环反复调用1802.147秒，完成125组、3000条请求，无HTTP失败或截断。计入组间间隔的整窗口产出88.318tok/s；首三组与末三组吞吐中位89.044、88.647tok/s，变化−0.45%。相同题目在前后三分之一的完成耗时中位比值范围0.985–1.024，没有看到持续退化。这里测的是半小时闭环短任务。
 
-![半小时持续请求的产出、等待与资源](media/17-qwen-continuous-load.png)
+<p align="center">
+  <a href="media/17-qwen-continuous-load.png"><img src="media/17-qwen-continuous-load.png" alt="半小时持续请求的产出、等待与资源" width="460" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3-30B-A3B · 四路持续负载</summary>
@@ -591,7 +628,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 35B的半小时持续服务进一步检查了常驻表现。四个HTTP线程反复执行原24题，每波排空后继续，总吞吐各5分钟约223.3～224.6 tok/s，完整请求中位1.136秒、P95为1.977秒。最高采样温度70℃，功率及热限制累计计数未增加；最低整机可用内存96.548GiB，采样首末有70页换入、零新增换出。5,616 条请求全部完成，文本和 token 序列均与各自的同题基线一致，仍只覆盖 24 道短题。
 
-![35B半小时持续服务的吞吐、延迟和资源](media/18-sustained-load.png)
+<p align="center">
+  <a href="media/18-sustained-load.png"><img src="media/18-sustained-load.png" alt="35B半小时持续服务的吞吐、延迟和资源" width="460" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · Qwen3.6-35B-A3B · 四路持续负载</summary>
@@ -626,7 +665,11 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 | 单图编辑 | 2048×2048 | 5 | 42.906 |
 
 红色茶壶、水果数量与排列、OPEN文字这几组文生图指令都能在输出中辨认。BF16 编辑能改色，但会影响目标外的区域，删除茶壶的案例也没有成功。
-![图19：BF16原生配置的文生图样例，依次为红色茶壶、水果数量与布局、OPEN文字。](media/19-h3-image-native-examples.jpg)
+
+<p align="center">
+  <a href="media/19-h3-image-native-examples.jpg"><img src="media/19-h3-image-native-examples.jpg" alt="图19：BF16原生配置的文生图样例，依次为红色茶壶、水果数量与布局、OPEN文字。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图19：BF16原生配置的文生图样例，依次为红色茶壶、水果数量与布局、OPEN文字。
 
 #### 引入MXFP8权重与FP8注意力
@@ -654,7 +697,10 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 | 文生图 | 15.009 | 11.694 | 1.284× | 22.09% |
 | 单图编辑 | 42.906 | 31.692 | 1.354× | 26.14% |
 
-![图20：H3-Image原生配置与组合量化配置的中位耗时对照；文生图与单图编辑分别绘图。](media/20-h3-image.png)
+<p align="center">
+  <a href="media/20-h3-image.png"><img src="media/20-h3-image.png" alt="图20：H3-Image原生配置与组合量化配置的中位耗时对照；文生图与单图编辑分别绘图。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图20：H3-Image原生配置与组合量化配置的中位耗时对照；文生图与单图编辑分别绘图。
 加速比用优化前后的中位耗时相除。
 服务预热后，五次计时的波动很小：文生图原生为14.992～15.137秒，组合量化为11.649～11.761秒；编辑分别为42.716～43.017秒、31.667～31.765秒。
@@ -671,7 +717,9 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 把刚才的完整耗时按应用日志拆开看。原生/MXFP8组合的文生图去噪中位13.612/10.390秒，编辑去噪34.834/24.036秒；编辑参考图编码仍为5.536/5.530秒，文生图解码仍约1.04秒。提速主要发生在去噪，剩余等待不能靠压缩transformer等比例消除。这是应用阶段墙钟，组合同时更改量化与注意力，不单独归因为物理带宽改善。
 
-![H3-Image 原生与 MXFP8 组合的文本编码、参考图编码、去噪和解码耗时](media/21-h3-image-stage-times.png)
+<p align="center">
+  <a href="media/21-h3-image-stage-times.png"><img src="media/21-h3-image-stage-times.png" alt="H3-Image 原生与 MXFP8 组合的文本编码、参考图编码、去噪和解码耗时" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 <details>
 <summary>展开可编辑数据表 · H3-Image · 每组 5 次的阶段平均耗时</summary>
@@ -691,12 +739,18 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 质量对照保留了红色茶壶、指定数量与位置的水果、OPEN文字，以及改色、删除物体等案例。文生图可以观察画面与指令是否对应；单图编辑则使用同一张原始参考图，避免把两组各自生成的不同图片当成编辑起点。
 
-![图21：H3-Image 文生图对照。动图在原生 BF16 与 MXFP8 组合的样片之间来回扫过。](media/h3-generation-sweep.gif)
+<p align="center">
+  <a href="media/h3-generation-sweep.gif"><img src="media/h3-generation-sweep.gif" alt="图21：H3-Image 文生图对照。动图在原生 BF16 与 MXFP8 组合的样片之间来回扫过。" width="640" style="max-width:100%;height:auto;"></a>
+</p>
+
 图21：H3-Image 文生图对照。动图在原生 BF16 与 MXFP8 组合的样片之间来回扫过。
 
 水果和文字案例能看到指令中的数量、排列与文字要求得到体现，红色茶壶两版则在把手和材质等细节上有所不同。两组使用相同随机种子，仍生成了不同画面。
 
-![图22：单图编辑对照，左侧原生、右侧组合量化。改色结果有局部颜色干扰，删除物体的案例两版均未完成目标。](media/23-h3-edit.png)
+<p align="center">
+  <a href="media/23-h3-edit.png"><img src="media/23-h3-edit.png" alt="图22：单图编辑对照，左侧原生、右侧组合量化。改色结果有局部颜色干扰，删除物体的案例两版均未完成目标。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图22：单图编辑对照，左侧原生、右侧组合量化。改色结果有局部颜色干扰，删除物体的案例两版均未完成目标。
 
 两种配置都把壶改了色，但背景、桌面或壶身也出现了斑块。要求把茶壶从桌面移掉时，两版都还留着茶壶。
@@ -730,7 +784,11 @@ TTFT还包含调度等开销，不能直接当作纯预填充时间。为核对�
 
 ComfyUI会缓存相同图的计算结果，固定种子做重复计时前，需要通过`--cache-none`关闭图缓存，避免把缓存命中当作生成提速。本轮每次请求都有独立执行记录。
 dense 生成一段约 5 秒的音视频要等近 5 分钟。样片中的咖啡杯、雨窗和蒸汽可辨认，视频完整播放和听音检查也已通过。
-![图23：dense基线代表视频的首、中、末帧；固定场景为雨窗旁的咖啡杯。](media/24-h3-video-dense-example.jpg)
+
+<p align="center">
+  <a href="media/24-h3-video-dense-example.jpg"><img src="media/24-h3-video-dense-example.jpg" alt="图23：dense基线代表视频的首、中、末帧；固定场景为雨窗旁的咖啡杯。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图23：dense基线代表视频的首、中、末帧；固定场景为雨窗旁的咖啡杯。
 
 #### 用同一套权重，哪些环节还能提速？
@@ -755,7 +813,10 @@ dense跑通后，再打开社区工作流中的三项加速：Sol-Attn、FirstBl
 | dense | 290.505 | 287.227 | 287.037 | 287.227 |
 | fullstack | 186.191 | 183.794 | 184.178 | 184.178 |
 
-![图24：H3视频两种工作流的三次计时；两组共用量化权重，差别是社区加速组件的开关。](media/25-h3-video.png)
+<p align="center">
+  <a href="media/25-h3-video.png"><img src="media/25-h3-video.png" alt="图24：H3视频两种工作流的三次计时；两组共用量化权重，差别是社区加速组件的开关。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图24：H3视频两种工作流的三次计时；两组共用量化权重，差别是社区加速组件的开关。
 **同一条 5 秒左右的样片，每次生成少等约 1 分 43 秒。** 这对反复试镜头有帮助，单次出片仍以分钟计。
 
@@ -766,12 +827,24 @@ FirstBlockCache 在 20 步里跳过 6 步，省下的是部分去噪计算。批
 #### 提速后，连续动作和声音表现怎样？
 
 六段计时输出都保存了首、中、末抽帧。下图各取一段代表视频，咖啡杯、雨窗和蒸汽均能辨认，两版构图与外观有所不同。固定提示词和种子的重复运行，同版输出哈希相同，因此这些重复主要用于观察耗时波动，质量案例仍然只有对应的固定场景。
-![图25：固定场景的代表视频抽帧，上行为dense，下行为fullstack；每行依次为首、中、末帧。](media/26-h3-video-paired-examples.jpg)
+
+<p align="center">
+  <a href="media/26-h3-video-paired-examples.jpg"><img src="media/26-h3-video-paired-examples.jpg" alt="图25：固定场景的代表视频抽帧，上行为dense，下行为fullstack；每行依次为首、中、末帧。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图25：固定场景的代表视频抽帧，上行为dense，下行为fullstack；每行依次为首、中、末帧。
 代表视频进一步做了完整播放和听音检查，画面与声音没有发现明显问题。之后又补做运动、对话两类场景，各自生成dense和fullstack两个版本，共四段补充视频。运动场景用于观察连续动作，对话场景检查人声、角色与画面的对应。
-![图26：补充运动场景的两版视频抽帧。](media/27-motion-paired-contacts.jpg)
+
+<p align="center">
+  <a href="media/27-motion-paired-contacts.jpg"><img src="media/27-motion-paired-contacts.jpg" alt="图26：补充运动场景的两版视频抽帧。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图26：补充运动场景的两版视频抽帧。
-![图27：补充对话场景的两版视频抽帧。除画面外，还播放检查了声音。](media/28-dialogue-paired-contacts.jpg)
+
+<p align="center">
+  <a href="media/28-dialogue-paired-contacts.jpg"><img src="media/28-dialogue-paired-contacts.jpg" alt="图27：补充对话场景的两版视频抽帧。除画面外，还播放检查了声音。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
+
 图27：补充对话场景的两版视频抽帧。
 
 完整播放时，“Ready to go?” 和 “Yes, let's go.” 两句台词都能听清，人声与画面中的角色基本对应。两版补测样片的画面有差异，这几段里没有看到明显影响观看的问题。
@@ -792,9 +865,13 @@ FirstBlockCache 在 20 步里跳过 6 步，省下的是部分去噪计算。批
 
 Sol-H3 的常驻等待适合离线反复预览。表中第三行同时改变了模型、步数、精度和输出规格，比较的是整套部署的生成时间。
 
-![实测 Sol-H3 咖啡视频，无声循环预览](media/29-sol-h3-coffee-preview.gif)
+<p align="center">
+  <a href="media/29-sol-h3-coffee-preview.gif"><img src="media/29-sol-h3-coffee-preview.gif" alt="实测 Sol-H3 咖啡视频，无声循环预览" width="400" style="max-width:100%;height:auto;"></a>
+</p>
 
-![完整Sol-H3咖啡样片的六个时点。](media/30-contact-sheet.jpg)
+<p align="center">
+  <a href="media/30-contact-sheet.jpg"><img src="media/30-contact-sheet.jpg" alt="完整Sol-H3咖啡样片的六个时点。" width="720" style="max-width:100%;height:auto;"></a>
+</p>
 
 Sol-H3 对同一提示词做了两次分段计时，完整耗时分别为 65.376 和 54.484 秒。LTX 精修约 35 秒，其中 VAE 解码约 7 秒。这批测试中，可用内存最低约 12.23 GiB，系统出现了换页。
 
