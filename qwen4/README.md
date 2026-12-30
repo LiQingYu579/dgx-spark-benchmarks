@@ -20,7 +20,7 @@
 
 解压后，单机篇在 `single/`，双机篇在 `dual/`。两篇的文件结构相同。
 
-- `index.html` 可直接用浏览器离线打开。双机篇的[旧版互动图表](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/dual/interactive.html)保存在 `dual/interactive.html`。
+- `index.html` 可直接用浏览器离线打开，包含互动图表和配图。
 - `README.md` 是图文稿，`editable.md` 保留可编辑的数据表格。
 - `images/` 存放配图。移动 Markdown 稿件时请保留同级图片目录。
 - `dual/measurements.md` 补充双机篇第二章的测速数据和运行截图。
