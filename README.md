@@ -2,9 +2,9 @@
 
 ## [Qwen4 专题](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/)
 
-两篇实测用的是同一款 Qwen4-35B-A3B。单机篇看一次回答能快多少，双机篇看几位工程师一起使用时，第二台机器能省下多少等待。
+单机篇测 Qwen4 的生成速度，双机篇对比多人共用时的部署方式，第三篇用 Qwen4 和 DeepSeek 实测 Agent 写代码的等待时间和验收结果。
 
-**[在线阅读](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/)**　·　**[下载两篇完整图文包](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/dgx-spark-qwen4.zip)**
+**[在线阅读](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/)**　·　**[下载三篇完整图文包](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/dgx-spark-qwen4.zip)**
 
 ### 01　[单台 DGX Spark 跑 Qwen4，从 48 到 200 token/s，我们到底改了什么？](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/single/)
 
@@ -17,6 +17,12 @@
 同一批 50K 长文，单机同时读两份，双副本同时读四份，单条答完的中位数只差 **0.13 秒**。文中对比 TP2、PP2 和双副本，也模拟了 2、4、8 人共用时的代码查询。
 
 [图文 Markdown](qwen4/dual/README.md) · [可编辑表格版](qwen4/dual/editable.md) · [HTML 源文件](qwen4/dual/index.html) · [原图](qwen4/dual/images/) · [测速明细与运行截图](qwen4/dual/measurements.md)
+
+### 03　[两台 DGX Spark 跑 Qwen4 和 DeepSeek，几个人能同时用 Agent 写代码？](https://liqingyu579.github.io/dgx-spark-benchmarks/qwen4/agent/)
+
+用 WorkBuddy 和 Claude Code 做 TinyDB 和 Bottle 的 24 项开发任务。四人共用两份 Qwen4，单项等待时间中位数分别为 **46 秒和 64 秒**。两人共用一份 DeepSeek V4 Flash，96 次尝试中有 **49 次**触及十分钟上限。
+
+[图文 Markdown](qwen4/agent/README.md) · [HTML 源文件](qwen4/agent/index.html) · [原图](qwen4/agent/images/)
 
 ---
 

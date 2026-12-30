@@ -22,7 +22,7 @@ figure{margin:24px 0 0;padding:19px 21px 20px;background:#f7f8fc;border-radius:1
 <main>
 <header><a class="brand" href="../">DGX Spark 实测</a><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/tree/main/qwen4">GitHub ↗</a></header>
 <div class="heading"><div><div class="eyebrow">QWEN4-35B-A3B　/　128 GB</div><h1>Qwen4 单机与双机实测</h1></div>
-<a class="action pack" href="dgx-spark-qwen4.zip" download>下载两篇图文包 <span aria-hidden="true">↓</span></a></div>
+<a class="action pack" href="dgx-spark-qwen4.zip" download>下载三篇图文包 <span aria-hidden="true">↓</span></a></div>
 <div class="grid"><article>
 <div class="label"><span>01</span> 单机篇</div>
 <h2><a href="single/">从 48 到 200 token/s，<br>一台 Spark 做了哪些调整？</a></h2>
@@ -45,6 +45,12 @@ figure{margin:24px 0 0;padding:19px 21px 20px;background:#f7f8fc;border-radius:1
 </figure>
 <div class="actions"><a class="action" href="dual/">阅读互动版 <span aria-hidden="true">→</span></a><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/qwen4/dual/README.md">图文 Markdown ↗</a></div>
 <div class="aux"><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/qwen4/dual/editable.md">可编辑表格版</a><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/tree/main/qwen4/dual/images">配图原件</a><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/qwen4/dual/measurements.md">测速明细</a></div>
+</article>
+<article style="grid-column:1/-1">
+<div class="label"><span>03</span> Agent 编程篇</div>
+<h2><a href="agent/">两台 DGX Spark 跑 Qwen4 和 DeepSeek，几个人能同时用 Agent 写代码？</a></h2>
+<p class="grow">用 WorkBuddy 和 Claude Code 做 TinyDB 和 Bottle 的 24 项开发任务。四人共用两份 Qwen4，单项等待时间中位数分别为 <strong>46 秒和 64 秒</strong>。两人共用一份 DeepSeek V4 Flash，96 次尝试中有 <strong>49 次</strong>触及十分钟上限。</p>
+<div class="actions"><a class="action" href="agent/">在线阅读 <span aria-hidden="true">→</span></a><a href="https://github.com/LiQingYu579/dgx-spark-benchmarks/blob/main/qwen4/agent/README.md">图文 Markdown ↗</a></div>
 </article></div>
 
 <footer><span>图文包包含离线 HTML、Markdown、配图和测速明细。</span><a href="../">全部实测 →</a></footer>
